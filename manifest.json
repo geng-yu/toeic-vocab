@@ -1,0 +1,16 @@
+{
+  "name": "多益單字陪練",
+  "short_name": "多益單字",
+  "description": "30 天多益單字：聽發音、打字測驗、讀短文",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2743cf",
+  "theme_color": "#2743cf",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

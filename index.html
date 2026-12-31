@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>多益單字陪練</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; manifest-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' blob: data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.openai.com https://api.anthropic.com https://openrouter.ai https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="description" content="30 天多益單字：聽發音、打字測驗、讀短文。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2743cf">
+<meta name="apple-mobile-web-app-title" content="多益單字">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif:wght@700&family=Noto+Sans:wght@400&display=swap">
+<style>
+/* A ring of paper flash cards beside a chat: cobalt field, white paper, one highlighter yellow */
+:root{color-scheme:light dark;--bg:#fff;--ink:#141829;--dim:#555c78;--field:#2743cf;--soft:#edf0fe;--line:#d3daf4;--card:#fff;--mark:#ffe45e;--act:#2743cf;--ok:#0b7a4b;--no:#c02b28}
+@media (prefers-color-scheme:dark){:root{--bg:#11141d;--ink:#eceffa;--dim:#a6aec9;--field:#1b2c8c;--soft:#1d2442;--line:#313a5e;--card:#181d2f;--act:#8fa2ff;--ok:#5adba3;--no:#ff8f87}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;display:grid;grid-template-columns:304px minmax(0,1fr);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+[lang=en]{font-family:"Noto Serif",Georgia,serif}
+.kk{font-family:"Noto Sans","Segoe UI","Lucida Sans Unicode","Arial Unicode MS",sans-serif;color:var(--dim);font-size:14px}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#side{background:var(--field);color:#fff;display:flex;flex-direction:column;overflow-y:auto;padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#side>*{flex:none}
+#side h1{font-size:26px;line-height:1.15;margin:0 0 14px;font-weight:700}
+.ring{position:relative;height:138px;margin:0 4px 34px 14px}
+.ring div{position:absolute;inset:14px 10px 0 12px;background:#fff;border-radius:10px;transform-origin:6px 14px;box-shadow:0 1px 0 #0d1a66}
+.ring div:nth-child(1){transform:rotate(7deg);background:#c9d2fb}
+.ring div:nth-child(2){transform:rotate(3.4deg);background:#e4e9fe}
+.ring div:nth-child(3){color:#141829;padding:16px 14px 12px 40px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.ring b{font-size:23px;line-height:1.2;overflow-wrap:anywhere}
+.ring small{font-size:14px;line-height:1.45;color:#444b69}
+.ring div:nth-child(3)::before{content:"";position:absolute;left:12px;top:14px;width:16px;height:16px;border-radius:50%;background:#1b2c8c}
+.ring svg{position:absolute;left:-16px;top:-6px}
+.num{display:flex;gap:18px;margin:0 0 14px}
+.num p{margin:0;font-size:14px;line-height:1.35;color:#dde3ff}
+.num strong{display:block;font-size:26px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.go{display:grid;gap:8px;margin-bottom:16px}
+.go button{min-height:44px;border-radius:9px;padding:0 14px;text-align:start;background:#ffffff24;font-weight:500}
+.go button:hover{background:#ffffff3a}
+.go button:disabled{opacity:.55;cursor:default}
+.go .hot{background:var(--mark);color:#141829}
+#sets{list-style:none;margin:0 -8px 14px;padding:0}
+#sets>li>button{width:100%;min-height:44px;padding:7px 8px;border-radius:8px;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:6px;align-items:center;text-align:start}
+#sets>li>button:hover{background:#ffffff1c}
+#sets b{font-weight:700}
+#sets em{font-style:normal;font-size:13px;color:#dde3ff;font-variant-numeric:tabular-nums}
+#sets .on>button{background:#ffffff2e}
+.dots{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.dots button{width:44px;height:44px;border-radius:9px;background:#ffffff24;font-weight:700}
+.dots .did{background:#fff;color:#1b2c8c}
+.dots .now{box-shadow:0 0 0 3px var(--mark)}
+.set{border-top:1px solid #ffffff44;padding-top:14px;display:grid;gap:10px;font-size:15px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.set select{background:#fff;color:#141829;border:0;border-radius:7px;min-height:40px;padding:0 8px;font-size:16px}
+.set input{width:22px;height:22px;accent-color:#ffe45e}
+.set button{min-height:44px;border-radius:9px;background:#ffffff24;padding:0 14px;text-align:start}
+.set button:hover{background:#ffffff3a}
+.set p{margin:0;font-size:13px;line-height:1.5;color:#dde3ff}
+#shut{display:none}
+.set a{display:grid;place-items:center start;min-height:44px;padding:0 14px;border-radius:9px;background:#ffffff24;color:#fff;text-decoration:none}.set a:hover{background:#ffffff3a}
+#aiPick{max-width:200px;text-overflow:ellipsis}#aiPick:disabled{opacity:.7}
+</style>
+<aside id="side" aria-label="單字進度">
+  <h1>多益單字陪練</h1>
+  <button id="shut" type="button">回到練習</button>
+  <div class="ring" aria-hidden="true"><div></div><div></div><div><b lang="en" id="cw">word</b><small id="cm">單字</small></div>
+    <svg width="58" height="58" viewBox="0 0 58 58" fill="none"><path d="M25.7 51.7A19 19 0 1 1 45.5 41.5" stroke="#0d1a66" stroke-width="6.5" stroke-linecap="round"/><path d="M25.7 49.7A19 19 0 1 1 45.5 40" stroke="#cdd5f2" stroke-width="6" stroke-linecap="round"/><path d="M14.5 21.5A17.5 17.5 0 0 1 30 13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+  <div class="num"><p><strong id="nKnow">0</strong>已記住</p><p><strong id="nSeen">0</strong>練過</p><p><strong id="nAll">2,016</strong>全部</p></div>
+  <div class="go"><button type="button" id="bDue" disabled>今天沒有要複習的字</button><button type="button" id="bMiss" disabled>目前沒有錯字</button></div>
+  <ul id="sets"></ul>
+  <div class="set">
+    <label for="auto">出題時自動唸<input type="checkbox" id="auto" checked></label>
+    <label for="rate">朗讀速度<select id="rate"><option value="0.75">慢</option><option value="1">正常</option><option value="1.2">快</option></select></label>
+    <label for="aiPick">AI 老師<select id="aiPick"></select></label>
+    <button type="button" id="bCfg">設定 AI 和存檔</button>
+    <button type="button" id="bCopy">複製這一天，貼到 Gemini 聊天</button>
+    <a href="https://gemini.google.com/app" target="_blank" rel="noopener">打開 Gemini ↗</a>
+    <p id="save">答完一回就會存進度。</p>
+  </div>
+</aside>
+
+<style>
+main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;overflow:hidden}
+#top{display:flex;align-items:center;gap:14px;padding:12px max(24px,4vw);border-bottom:1px solid var(--line)}
+#top h2{font-size:18px;line-height:1.3;margin:0;flex:1}
+#pick{display:none}
+#gear{display:grid;place-items:center;width:44px;height:44px;border-radius:9px;color:var(--act);margin:-4px 0}#gear:hover{background:var(--soft)}
+#cnt{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+#track{height:4px;background:var(--soft);margin-top:-1px}#track i{display:block;height:100%;width:0;background:var(--act);transition:width .25s}
+#log{overflow-y:auto;padding:22px max(24px,4vw) 14px;overscroll-behavior:contain}
+.m{max-width:760px;margin:0 0 16px;scroll-margin-top:20px}
+.m p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}.m p:last-child{margin:0}
+.u{margin-inline-start:auto;width:fit-content;max-width:min(80%,560px);background:var(--field);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;max-width:900px}
+.wc{position:relative;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px 11px 38px;display:grid;align-content:start;gap:1px;min-height:74px}
+.wc::before{content:"";position:absolute;left:12px;top:15px;width:13px;height:13px;border-radius:50%;background:var(--soft);box-shadow:inset 0 1px 2px #0005}
+.wc:hover{border-color:var(--act)}.wc.now{background:var(--mark);color:#141829;border-color:var(--mark)}.wc.now *{color:#141829}
+.wc b{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
+.wc .co{font-size:14px;line-height:1.45;color:var(--dim)}
+.q{background:var(--soft);border-radius:14px;padding:14px 18px}
+.q small{display:block;font-size:14px;color:var(--dim)}
+.q b{display:block;font-size:clamp(26px,5vw,36px);line-height:1.25;overflow-wrap:anywhere}
+.q .zh{font-family:inherit;font-size:clamp(20px,3.6vw,25px);font-weight:700}
+.q .gap{font-family:"Noto Serif",Georgia,serif;font-size:21px;letter-spacing:.06em;margin-top:4px;overflow-wrap:anywhere}
+.r{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:baseline}
+.r>strong{font-size:15px;white-space:nowrap}.yes>strong{color:var(--ok)}.nope>strong{color:var(--no)}
+.r b{font-size:18px}
+.s{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--act);vertical-align:middle;margin:-7px 0}
+.s:hover{background:var(--soft)}.q .s{width:48px;height:48px;background:var(--act);color:var(--bg);margin:4px 0 0}.row{display:flex;align-items:center;gap:12px}.q .row .s{margin:0}
+.doc{border:1px solid var(--line);border-radius:4px;background:var(--card);padding:20px clamp(16px,3vw,28px);font-family:"Noto Serif",Georgia,serif;font-size:17px;line-height:1.75;max-width:760px}
+.doc h3{margin:0 0 10px;font-size:18px;line-height:1.4}.doc p{margin:0 0 12px;white-space:pre-wrap}
+.doc mark{background:var(--mark);color:#141829;border-radius:3px;padding:0 2px}
+.doc span:hover{text-decoration:underline;text-decoration-color:var(--act);text-underline-offset:4px}.doc span{cursor:pointer}
+.zhp{color:var(--dim)}
+.look{border:2px solid var(--mark);border-radius:10px;padding:9px 14px;width:fit-content;max-width:100%}
+.ques{margin:0 0 16px}.ques p{margin:0 0 4px;font-weight:700}.ques ol{list-style:none;margin:0;padding:0}
+.ques,.exp blockquote{font-family:"Noto Serif",Georgia,serif}
+.exp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.exp blockquote{margin:4px 0 8px;padding:6px 12px;background:var(--soft);border-radius:6px}
+</style>
+<main>
+  <div>
+    <div id="top"><button id="pick" type="button" aria-expanded="false">選 Day</button><h2 id="ttl">多益單字陪練</h2><span id="cnt"></span><button id="gear" type="button" aria-label="設定 AI 和存檔" title="設定 AI 和存檔"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div>
+    <div id="track"><i></i></div>
+  </div>
+  <div id="log" role="log" aria-live="polite"><div class="m t" id="boot"><p>正在載入 30 天的單字…</p></div></div>
+
+  <style>
+  #foot{border-top:1px solid var(--line);padding:10px max(24px,4vw) calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+  #hush{min-height:44px;padding:0 16px;border-radius:9px;background:var(--mark);color:#141829;font-weight:700;margin-bottom:8px}#hush[hidden]{display:none}
+  #chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:9px}
+  #chips button{min-height:44px;padding:0 16px;border-radius:9px;background:var(--soft);font-weight:500}
+  #chips button:hover{box-shadow:inset 0 0 0 2px var(--act)}
+  #chips .p{background:var(--field);color:#fff}
+  #form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #say{min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px;font-size:17px;width:100%}
+  #say:focus{border-color:var(--act);outline:0}
+  #form button{min-height:48px;padding:0 20px;border-radius:10px;background:var(--field);color:#fff;font-weight:700}
+  #tip{margin:7px 0 0;font-size:13px;color:var(--dim);line-height:1.5}
+  @media(max-width:899px){
+    body{grid-template-columns:minmax(0,1fr)}
+    #side{position:fixed;inset:0;z-index:5;visibility:hidden;transform:translateY(12px);opacity:0;transition:opacity .15s,transform .15s}
+    #side.open{visibility:visible;transform:none;opacity:1}
+    #shut{display:block;min-height:44px;border-radius:9px;background:#fff;color:#1b2c8c;font-weight:700;margin-bottom:18px}
+    .ring{display:none}
+    #top{background:var(--field);color:#fff;border:0;padding:10px 16px}#cnt{color:#dde3ff}
+    #pick{display:block;min-height:44px;padding:0 12px;border-radius:9px;background:#ffffff2b;font-weight:700;order:3;white-space:nowrap}#gear{color:#fff;background:#ffffff2b;order:2;margin:0}#top{gap:8px}
+    #top h2{font-size:16px}#track{margin:0}#track i{background:var(--mark)}
+    #log{padding:16px 16px 10px}#foot{padding:9px 16px calc(11px + env(safe-area-inset-bottom,0px))}
+  }
+  @media(max-width:520px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wc{padding:10px 9px 10px 27px}.wc::before{left:8px;width:11px;height:11px}.wc b{font-size:17px}.wc .co{display:none}#chips{gap:6px}#chips button{padding:0 10px}#tip{display:none}}
+  </style>
+  <div id="foot">
+    <button id="hush" type="button" hidden>停止朗讀</button>
+    <div id="chips"></div>
+    <form id="form"><input id="say" type="text" aria-label="打字回答" placeholder="載入中…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button>送出</button></form>
+    <p id="tip">想問問題就用「？」結尾，會直接問老師。</p>
+  </div>
+</main>
+
+<style>
+#cfg{border:0;padding:0;width:min(580px,calc(100% - 32px));max-width:none;max-height:min(88vh,860px);border-radius:16px;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#cfg::backdrop{background:#0a1030a6}
+.cfgh{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--field);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 20px 12px}
+.cfgh h2{margin:0;font-size:20px;line-height:1.3}
+.cfgh button{min-height:44px;padding:0 20px;border-radius:9px;background:#fff;color:#1b2c8c;font-weight:700}
+#cfg section{padding:20px 20px 22px}#cfg section+section{border-top:1px solid var(--line)}
+#cfg h3{margin:0 0 4px;font-size:19px;line-height:1.35}
+#cfg p{margin:0 0 10px;overflow-wrap:anywhere}
+#cfg label{display:block;font-weight:700;margin:14px 0 5px}
+#cfg select,#cfg input{display:block;width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-size:16px}
+#cfg select:focus,#cfg input:focus{border-color:var(--act);outline:0}
+#aiKey,#ghKey,#mvIn{-webkit-text-security:disc}#aiKey:placeholder-shown,#ghKey:placeholder-shown,#mvIn:placeholder-shown{-webkit-text-security:none}
+.note{font-size:14px;line-height:1.6;color:var(--dim)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.btn{display:inline-grid;place-items:center;min-height:46px;padding:0 18px;border-radius:10px;background:var(--soft);color:var(--ink);font-weight:500;text-decoration:none}
+.btn:hover{box-shadow:inset 0 0 0 2px var(--act)}.btn.go1{background:var(--field);color:#fff;font-weight:700}.btn:disabled{opacity:.55;cursor:default}
+.msg{white-space:pre-wrap}.msg:empty{display:none}.msg.good,#ghNow.good{color:var(--ok)}.msg.badly{color:var(--no)}
+#ghUrl{color:var(--act)}
+@media(max-width:600px){#cfg{width:100%;height:100%;max-height:none;margin:0;border-radius:0}#cfg section:last-of-type{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
+</style>
+<dialog id="cfg" aria-labelledby="cfgT">
+  <div class="cfgh"><h2 id="cfgT">設定</h2><button type="button" id="cfgX">完成</button></div>
+  <section>
+    <h3>AI 老師</h3>
+    <p>寫短文和回答問題會用到。單字測驗、發音都不用 AI。</p>
+    <label for="aiWho">用哪一家</label>
+    <select id="aiWho"></select>
+    <p class="note" id="aiTip" style="margin-top:8px"></p>
+    <a class="btn" id="aiLink" target="_blank" rel="noopener" href="https://aistudio.google.com/apikey">1. 拿 Gemini 金鑰 ↗</a>
+    <label for="aiKey">2. 把金鑰貼在這裡</label>
+    <input id="aiKey" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label for="aiModel">3. 選模型</label>
+    <select id="aiModel"></select>
+    <div class="acts"><button type="button" class="btn go1" id="aiGo">測試並儲存</button><button type="button" class="btn" id="aiDel" hidden>刪掉這把金鑰</button></div>
+    <p id="aiMsg" class="msg" role="status"></p>
+    <p class="note">金鑰只存在這台裝置，也只會傳給你選的那家公司。不要把金鑰寫進 GitHub 的檔案裡。用免費額度時，Google 可能會拿內容改進產品，不要輸入個人資料。</p>
+  </section>
+  <section>
+    <h3>進度存檔</h3>
+    <p id="ghNow"></p>
+    <div id="ghForm">
+      <a class="btn" id="ghLink" target="_blank" rel="noopener">1. 到 GitHub 拿存檔鑰匙 ↗</a>
+      <p class="note" style="margin-top:8px">打開後不用改任何東西，拉到最下面按「Generate token」，再複製「github_pat_」開頭的那串字。這把鑰匙只能存取你的 Gist（GitHub 的記事本），一年後到期。</p>
+      <label for="ghKey">2. 把鑰匙貼在這裡</label>
+      <input id="ghKey" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…">
+      <div class="acts"><button type="button" class="btn go1" id="ghGo">連線</button></div>
+    </div>
+    <div id="ghOn" hidden>
+      <p class="note">存檔網址：<a id="ghUrl" target="_blank" rel="noopener"></a></p>
+      <div class="acts"><button type="button" class="btn" id="ghOff">這台不要再同步</button></div>
+    </div>
+    <p id="ghMsg" class="msg" role="status"></p>
+  </section>
+  <section>
+    <h3>換到另一台裝置</h3>
+    <p>不用重新申請金鑰。按「複製設定碼」，傳給自己，再到那台裝置打開這個設定，貼上就好。</p>
+    <div class="acts"><button type="button" class="btn" id="mvOut">複製設定碼</button></div>
+    <label for="mvIn">在新裝置貼上設定碼</label>
+    <input id="mvIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="VOCAB1.…">
+    <div class="acts"><button type="button" class="btn go1" id="mvGo">套用</button></div>
+    <p id="mvMsg" class="msg" role="status"></p>
+    <p class="note">設定碼裡有你的金鑰，只傳給自己，用完就把訊息刪掉。</p>
+  </section>
+  <section>
+    <h3>備份檔</h3>
+    <p>不想連 GitHub，也可以自己下載一份，再到另一台裝置讀取。</p>
+    <div class="acts"><button type="button" class="btn" id="bkOut">下載備份</button><button type="button" class="btn" id="bkIn">讀取備份</button></div>
+    <input id="bkFile" type="file" accept=".json,application/json" aria-label="選擇備份檔" hidden>
+    <p id="bkMsg" class="msg" role="status"></p>
+  </section>
+</dialog>
+
+<script src="grade.js"></script>
+<script src="ai.js"></script>
+<script src="save.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
